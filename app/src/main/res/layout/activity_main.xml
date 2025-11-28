@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    tools:context=".MainActivity">
+
+    <!-- ================= DISPLAY (BIRU) ================= -->
+    <TextView
+        android:id="@+id/tvDisplay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:gravity="bottom|end"
+        android:padding="24dp"
+        android:background="#003366"
+        android:text="0"
+        android:textSize="48sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.20"/>
+
+    <!-- ================= HISTORY ================= -->
+    <ScrollView
+        android:id="@+id/historyScroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="12dp"
+        android:background="#4B7DE0"
+        android:fadeScrollbars="false"
+        app:layout_constraintTop_toBottomOf="@id/tvDisplay"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.12">
+
+        <TextView
+            android:id="@+id/tvHistory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#003366"
+            android:textSize="18sp" />
+    </ScrollView>
+
+    <!-- ================= BUTTON CONTAINER ================= -->
+    <GridLayout
+        android:id="@+id/gridButton"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:rowCount="6"
+        android:columnCount="4"
+        android:alignmentMode="alignMargins"
+        android:useDefaultMargins="true"
+        android:padding="12dp"
+        app:layout_constraintTop_toBottomOf="@id/historyScroll"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- ========== BARIS AC & DEL ========== -->
+        <Button android:id="@+id/btnAC" android:text="AC" style="@style/CalcTop" />
+        <Button android:id="@+id/btnDel" android:text="DEL" style="@style/CalcTop" />
+        <Button android:id="@+id/btnPercent" android:text="%" style="@style/CalcTop" />
+        <Button android:id="@+id/btnDiv" android:text="÷" style="@style/OpButton" />
+
+        <!-- BARIS 7 8 9 x -->
+        <Button android:id="@+id/btn7" android:text="7" style="@style/CalcButton" />
+        <Button android:id="@+id/btn8" android:text="8" style="@style/CalcButton" />
+        <Button android:id="@+id/btn9" android:text="9" style="@style/CalcButton" />
+        <Button android:id="@+id/btnMul" android:text="×" style="@style/OpButton" />
+
+        <!-- BARIS 4 5 6 - -->
+        <Button android:id="@+id/btn4" android:text="4" style="@style/CalcButton" />
+        <Button android:id="@+id/btn5" android:text="5" style="@style/CalcButton" />
+        <Button android:id="@+id/btn6" android:text="6" style="@style/CalcButton" />
+        <Button android:id="@+id/btnMinus" android:text="−" style="@style/OpButton" />
+
+        <!-- BARIS 1 2 3 + -->
+        <Button android:id="@+id/btn1" android:text="1" style="@style/CalcButton" />
+        <Button android:id="@+id/btn2" android:text="2" style="@style/CalcButton" />
+        <Button android:id="@+id/btn3" android:text="3" style="@style/CalcButton" />
+        <Button android:id="@+id/btnPlus" android:text="+" style="@style/OpButton" />
+
+        <!-- BARIS 00 0 , = -->
+        <Button android:id="@+id/btn00" android:text="00" style="@style/CalcButton" />
+        <Button android:id="@+id/btn0" android:text="0" style="@style/CalcButton" />
+        <Button android:id="@+id/btnComma" android:text="," style="@style/CalcButton" />
+        <Button android:id="@+id/btnEqual" android:text="=" style="@style/EqualButton" />
+
+    </GridLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
